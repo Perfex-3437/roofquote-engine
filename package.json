@@ -1,0 +1,12 @@
+{
+  "name": "roofquote-engine",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Zero-build multi-tenant roof quote and inspection booking portal",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('RoofQuote Engine: no frontend build required')\""
+  }
+}

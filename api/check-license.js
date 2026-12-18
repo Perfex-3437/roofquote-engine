@@ -1,4 +1,4 @@
-const {loadClient} = require('./_config');
+const {loadClient} = require('../lib/config');
 module.exports = async (req,res) => {
   const id = req.query.id || 'demo';
   const config = loadClient(id);

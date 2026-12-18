@@ -54,3 +54,24 @@ For a quick frontend-only preview, serve the directory with any static server, b
 ## Important limitations
 
 The estimate is a marketing/demo range, not a construction quote. Production use should add a real CRM or lead store, consent and privacy notices, spam protection, server-side lead delivery, observability, and a formal tenant administration workflow.
+
+## Deploy from the Vercel website
+
+1. Open [Vercel](https://vercel.com/new) and sign in with GitHub.
+2. Find `Perfex-3437/roofquote-engine` under **Import Git Repository**.
+3. Click **Import**.
+4. Keep the **Root Directory** as `./`.
+5. Leave **Framework Preset** as `Other`.
+6. Keep the build command as `npm run build`.
+7. Leave the output directory empty.
+8. Add the production environment variable:
+
+   ```text
+   GUMROAD_PRODUCT_ID=your_product_id_here
+   ```
+
+9. Click **Deploy**.
+
+Vercel will serve `index.html` as the frontend and automatically deploy the JavaScript files inside `api/` as Node.js serverless functions. The helper module lives in `lib/`, so it is not exposed as a separate API route.
+
+For later updates, push commits to the `main` branch. Vercel will automatically create a new deployment when the GitHub integration is connected.

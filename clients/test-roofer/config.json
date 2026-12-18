@@ -1,0 +1,11 @@
+{
+  "id": "test-roofer",
+  "isDemo": false,
+  "name": "Test Roofer Co.",
+  "city": "Dallas, TX",
+  "phone": "555-0199",
+  "primaryColor": "#0f766e",
+  "logoUrl": "",
+  "calLink": "",
+  "gumroadLicenseKey": "6F0E4C97-B72A4E69-A1BF6C4-AF6517E7"
+}

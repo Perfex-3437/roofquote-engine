@@ -1,8 +1,9 @@
 const {loadClient} = require('../lib/config');
 module.exports = async (req,res) => {
-  const id = req.query.id || 'demo';
+  const id = typeof req.query.id === 'string' ? req.query.id : 'demo';
   const config = loadClient(id);
   res.setHeader('Cache-Control','s-maxage=21600, stale-while-revalidate=3600');
+  res.setHeader('X-Content-Type-Options','nosniff');
   if (!config) return res.status(404).json({active:false});
   if (config.isDemo === true) return res.status(200).json({active:true});
   if (!process.env.GUMROAD_PRODUCT_ID || !config.gumroadLicenseKey) return res.status(200).json({active:false});

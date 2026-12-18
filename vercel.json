@@ -1,5 +1,6 @@
 {
   "buildCommand": "npm run build",
+  "outputDirectory": ".",
   "headers": [
     {
       "source": "/api/check-license",
@@ -7,9 +8,21 @@
         {
           "key": "Cache-Control",
           "value": "s-maxage=21600, stale-while-revalidate=3600"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; frame-src https://cal.com https://*.cal.com; img-src 'self' data: https:; connect-src 'self' https://api.gumroad.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'" }
+      ]
     }
-  ],
-  "outputDirectory": "."
+  ]
 }
